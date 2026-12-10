@@ -440,7 +440,7 @@ abstract contract BasePool is TickLogic, PositionLogic {
 
   /// @notice Update the address of price oracle.
   /// @param newOracle The address of new price oracle.
-  function updatePriceOracle(address newOracle) external onlyRole(DEFAULT_ADMIN_ROLE) {
+  function updatePriceOracle(address newOracle) external onlyRole(EMERGENCY_ROLE) {
     _updatePriceOracle(newOracle);
   }
 

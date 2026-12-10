@@ -67,6 +67,9 @@ contract PoolConfiguration is AccessControlUpgradeable, IPoolConfiguration {
   /// @dev The offset of *max borrow ratio* in short funding ratio parameter.
   uint256 private constant MAX_BORROW_RATIO_OFFSET = 64;
 
+  /// @dev The role for emergency operations.
+  bytes32 private constant EMERGENCY_ROLE = keccak256("EMERGENCY_ROLE");
+
   /// @dev The key for pool manager lock.
   bytes32 private constant POOL_MANAGER_LOCK_KEY = keccak256("POOL_MANAGER_LOCK_KEY");
 
@@ -468,7 +471,7 @@ contract PoolConfiguration is AccessControlUpgradeable, IPoolConfiguration {
 
   /// @notice Update the address of oracle.
   /// @param newOracle The address of new oracle.
-  function updateOracle(address newOracle) external onlyRole(DEFAULT_ADMIN_ROLE) {
+  function updateOracle(address newOracle) external onlyRole(EMERGENCY_ROLE) {
     _updateOracle(newOracle);
   }
 
